@@ -16,6 +16,7 @@
           packages = [
             python
             pkgs.uv
+            pkgs.graphviz
           ];
 
           shellHook = ''
