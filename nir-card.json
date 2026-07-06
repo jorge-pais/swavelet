@@ -1,0 +1,69 @@
+{
+  "license": "BSD-3-Clause",
+  "description": "16-channel spiking Difference-of-Exponentials (DoE) wavelet encoder (MIT-BIH ECG config, scale ratio c=sqrt(2)). Single-chain analysis graph: Input -> fanout Affine -> LI bank -> connectivity Affine -> LIF -> Output.",
+  "tags": [
+    "nir-paper",
+    "lif",
+    "wavelet",
+    "spiking-doe",
+    "encoder",
+    "ecg",
+    "mitbih"
+  ],
+  "capabilities": [
+    "spiking-neuron-dynamics",
+    "signal-encoding",
+    "interoperability-smoke-test"
+  ],
+  "tested_platforms": [
+    {
+      "name": "swavelet",
+      "type": "custom"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Jens E. Pedersen"
+    },
+    {
+      "name": "Tony Lindeberg"
+    },
+    {
+      "name": "Peter Gerstoft"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/jegp/swavelet",
+      "label": "swavelet repository",
+      "type": "repository"
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.09770",
+      "label": "Spiking wavelet encoder paper",
+      "type": "paper"
+    }
+  ],
+  "citation": "Pedersen JE, Abreu S, Jobst M, et al. Neuromorphic Intermediate Representation: A Unified Instruction Set for Interoperable Brain-Inspired Computing. Nature Communications. DOI: 10.1038/s41467-024-52259-9.",
+  "input_schema": {
+    "type": "dense",
+    "shape": [
+      1
+    ],
+    "dtype": "float32",
+    "description": "One-dimensional signal sample (e.g. a z-scored MIT-BIH ECG chunk) supplied as input current."
+  },
+  "output_schema": {
+    "type": "spike_train",
+    "shape": [
+      16
+    ],
+    "dtype": "float32",
+    "description": "16-channel LIF spike train, one spiking neuron per DoE wavelet channel."
+  },
+  "source": {
+    "repository": "https://github.com/jegp/swavelet",
+    "path": "examples/spiking_doe_16ch.nir",
+    "sha256": "d453379b30cb86a05ed7f73587fed971753744c8a2bfe7fe22bd3e9802135f69"
+  }
+}
