@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swavelet — tutorial notebooks</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 44rem; margin: 3rem auto; padding: 0 1.2rem;
+    line-height: 1.65; color: #24292f;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
+  .sub { color: #57606a; margin-top: 0; }
+  ol { padding-left: 1.5rem; }
+  li { margin: 1.1rem 0; }
+  li .desc { color: #57606a; font-size: 0.95rem; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #d0d7de;
+           color: #57606a; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <h1>swavelet tutorials</h1>
+  <p class="sub">Scale-covariant and spiking wavelets in JAX</p>
+  <p>
+    Short, self-contained introductions to
+    <a href="https://github.com/jegp/swavelet">swavelet</a>, rendered automatically
+    from the repository's jupytext notebooks on every push.
+  </p>
+  <ol>
+    <li>
+      <a href="01_wavelet_basics.html">01 — Wavelet basics</a><br>
+      <span class="desc">The shared <code>w(params, signal)</code> / <code>reconstruct</code> interface: encode a test signal, plot the per-channel coefficients, reconstruct exactly.</span>
+    </li>
+    <li>
+      <a href="02_scale_covariance.html">02 — Scale covariance</a><br>
+      <span class="desc">The paper's core property: a time-stretched event shifts its representation a predictable number of channels.</span>
+    </li>
+    <li>
+      <a href="03_spiking_encoding.html">03 — Spiking encoding</a><br>
+      <span class="desc">Spike rasters, the threshold vs. spike-count/fidelity trade-off, and least-squares decoding from spikes.</span>
+    </li>
+    <li>
+      <a href="04_wavelet_comparison.html">04 — Comparing wavelets</a><br>
+      <span class="desc">DoG vs DoT vs DoE: impulse responses (causality) and reconstruction fidelity; how to choose.</span>
+    </li>
+    <li>
+      <a href="05_export_to_nir.html">05 — Export to NIR</a><br>
+      <span class="desc"><code>to_nir()</code>: inspect, serialize, and render a spiking encoder graph for neuromorphic deployment.</span>
+    </li>
+  </ol>
+  <footer>
+    Sources: <a href="https://github.com/jegp/swavelet/tree/main/notebooks">notebooks/</a>
+    (jupytext percent-format). Research benchmarks live in
+    <a href="https://github.com/jegp/swavelet/tree/main/examples">examples/</a>.
+  </footer>
+</body>
+</html>

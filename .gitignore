@@ -30,3 +30,7 @@ results/
 .DS_Store
 .idea/
 .vscode/
+
+# Notebook outputs
+notebooks/*.nir
+notebooks/*_nirviz.png

@@ -6,7 +6,7 @@
 ## Why
 
 Standard wavelets are excellent at robust signal processing but work offline: they need the full signal.
-Real-time streams (audio, biosignals, sensors) need *causal* wavelets, and signals at unpredictable rates benefit from *scale covariance*: the response transforms predictably under time rescaling.
+Real-time streams (audio, biosignals, sensors) need *causal* wavelets, and signals at unpredictable rates benefit from *scale covariance*: the response transforms predictably under time rescaling ([notebook 02](https://jegp.github.io/swavelet/02_scale_covariance.html) demonstrates this with plots).
 
 `swavelet` contains time-causal wavelets that can be used directly as neuromorphic signal encoders, deployable directly to neuromorphic hardware via [NIR][nir], both as spiking and non-spiking variants.
 
@@ -18,6 +18,8 @@ The spiking variants double as event-driven ADCs, encoding continuous inputs str
 ## Usage
 
 **Install** via [uv](https://docs.astral.sh/uv/): `uv add swavelet` or via [pip](https://pypi.org/project/pip/): `pip install swavelet`
+
+**New to the library?** Work through the [tutorial notebooks](https://jegp.github.io/swavelet/) (01–05) first; [`examples/`](examples/) contains the research benchmarks.
 
 ### Encoding and decoding (non-spiking)
 ```python
@@ -33,6 +35,8 @@ coeffs = w(w.params, signal)              # analysis: (n_channels, T)
 recon = w.reconstruct(w.params, coeffs)   # synthesis: back to signal
 ```
 
+*Read more: [notebook 01 — Wavelet basics](https://jegp.github.io/swavelet/01_wavelet_basics.html) encodes a test signal, plots the per-channel coefficients, and reconstructs it.*
+
 ### Encoding and decoding (spiking)
 The same shape works for every wavelet — call returns coefficients, `reconstruct` inverts them. Spiking variants substitute spike trains for coefficients:
 
@@ -44,6 +48,8 @@ spikes = w(w.params, signal) # (2 * n_channels, T)
 # Use the spikes in your ML pipeline or reconstruct:
 recon  = w.reconstruct(w.params, spikes)
 ```
+
+*Read more: [notebook 03 — Spiking encoding](https://jegp.github.io/swavelet/03_spiking_encoding.html) shows spike rasters, the threshold vs. fidelity trade-off, and least-squares decoding from spikes.*
 
 ### Export to NIR
 ```python
@@ -59,6 +65,8 @@ The graph is a single chain: a fanout `Affine` broadcasts the scalar input acros
 
 ![Spiking DoE NIR graph](https://github.com/Jegp/swavelet/blob/main/spiking_doe_nir.png?raw=true)
 
+*Read more: [notebook 05 — Export to NIR](https://jegp.github.io/swavelet/05_export_to_nir.html) inspects, serializes, and renders the graph.*
+
 ### Wavelet implementations (spiking and non-spiking)
 
 - DoG: Difference of Gaussian
@@ -73,6 +81,8 @@ The graph is a single chain: a fanout `Affine` broadcasts the scalar input acros
 | Spiking DoG |   ✗    | Quantized           |     ✗      | Offline neuromorphic encoding           |
 | Spiking DoT |   ✓    | Quantized + delayed |     ✓      | SNN streaming, biologically plausible   |
 | Spiking DoE |   ✓    | Quantized + delayed |     ✓      | Lightest SNN variant for streaming      |
+
+*Read more: [notebook 04 — Comparing wavelets](https://jegp.github.io/swavelet/04_wavelet_comparison.html) compares DoG, DoT, and DoE on causality and reconstruction fidelity.*
 
 [nir]: https://neuroir.org/
 
